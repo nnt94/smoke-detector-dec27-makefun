@@ -13,7 +13,7 @@
 //     as evidence; management silenced the reviewer from a chair. (v1)
 //  2. Sectioned review: Food / Service / Ambience scored separately,
 //     ending on not surviving a second seating — review-format twist
-//     with a specific cremated dish as evidence.
+//     with a specific cremated dish as evidence. (revision 1)
 //  3. Health-inspector citation: garlic bread cited as charcoal, chef
 //     waved a tea towel at the inspector, inspector hushed twice.
 //  4. Michelin evacuation: anonymous inspector fled the tasting menu.
@@ -23,16 +23,22 @@
 //  6. Battery hostage note: review withheld until batteries replaced.
 //     About the detector, not about the dinner.
 //
-// v1 reasoning: "left as evidence" gives the dish a before/after, and
-// silencing the reviewer is the one management response only a smoke
-// detector critic could receive — the chair detail is the recognisable
-// kitchen image (someone standing on a chair to hush the alarm).
+// Revision 1 reasoning: v1 was an incident report wearing a star
+// rating — the prompt asks for a restaurant *review*, so the mechanism
+// changes to the review's own format: the three sections every review
+// scores (Food, Service, Ambience), each damned by specific evidence
+// only the detector could file. Food: garlic bread cremated, not
+// toasted. Service: the chef's response to the critic was waving a tea
+// towel at it — the universal kitchen gesture. Ambience: the reviewer's
+// own screaming, which is also the proof it was there. The closer swaps
+// the crowded "would scream again" for survival: a second seating is a
+// thing a detector, unlike a diner, might literally not survive.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "One star: the salmon entered the pan medium-rare and left as evidence, and management silenced the reviewer from a kitchen chair.";
+  "Food: cremated garlic bread. Service: chef waved a tea towel at the critic. Ambience: my own screaming. Would not survive a second seating.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -42,7 +48,14 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  for (const piece of ["salmon", "evidence", "silenced the reviewer"]) {
+  // Mechanism pieces: the three review sections, the specific dish
+  // evidence, the tea-towel gesture, and the survival closer.
+  for (const piece of [
+    "Food: cremated garlic bread",
+    "Service: chef waved a tea towel at the critic",
+    "Ambience: my own screaming",
+    "Would not survive a second seating",
+  ]) {
     if (!text.includes(piece)) throw new Error(`mechanism piece missing: ${piece}`);
   }
 }
