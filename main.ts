@@ -33,12 +33,21 @@
 // own screaming, which is also the proof it was there. The closer swaps
 // the crowded "would scream again" for survival: a second seating is a
 // thing a detector, unlike a diner, might literally not survive.
+//
+// Revision 2 reasoning (final): open with the verdict — "Zero stars."
+// makes the scathing judgement land before the evidence, the way a
+// real review's rating does, and zero (not one) is the detector's
+// whole personality: no partial credit. "Waved a tea towel at" becomes
+// "fanned the critic with a tea towel", naming the exact gesture
+// everyone has performed at a screaming alarm and making the critic
+// the object being fanned. Sections, dish, and survival closer stay:
+// verdict, evidence, evidence, evidence, sentence — nothing spare.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const LINE =
-  "Food: cremated garlic bread. Service: chef waved a tea towel at the critic. Ambience: my own screaming. Would not survive a second seating.";
+  "Zero stars. Food: cremated garlic bread. Service: chef fanned the critic with a tea towel. Ambience: my own screaming. Would not survive a second seating.";
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 
@@ -48,11 +57,12 @@ function validate(text: string): void {
   }
   if (text.trim().length === 0) throw new Error("gate: only white space");
   if (/[\r\n]/.test(text)) throw new Error("gate: not a single line");
-  // Mechanism pieces: the three review sections, the specific dish
-  // evidence, the tea-towel gesture, and the survival closer.
+  // Mechanism pieces: the zero-star verdict, the three review sections
+  // with their specific evidence, and the survival closer.
   for (const piece of [
+    "Zero stars",
     "Food: cremated garlic bread",
-    "Service: chef waved a tea towel at the critic",
+    "Service: chef fanned the critic with a tea towel",
     "Ambience: my own screaming",
     "Would not survive a second seating",
   ]) {
